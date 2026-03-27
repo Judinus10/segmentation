@@ -6,3 +6,6 @@ pandas
 numpy
 pyyaml
 tqdm
+scikit-learn
+matplotlib
+Pillow
