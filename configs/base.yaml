@@ -26,7 +26,7 @@ data:
   train_val_split: 0.2
   selected_channels:
     - ex
-    - ma
+    - he
 
 training:
   epochs: 50
