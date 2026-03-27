@@ -1,5 +1,5 @@
 project_name: lesion_aware_dr_segmentation
-run_name: unet_ex_he_ma_od_segmentation
+run_name: unet_resnet34_pretrained_two_channel
 
 paths:
   raw_root: /content/drive/MyDrive/Lesion_aware_DR/IDRiD/IDRiD_Unet/Segmentation
@@ -7,11 +7,15 @@ paths:
   val_csv: /content/drive/MyDrive/Lesion_aware_DR/code/lesion-aware-dr/data/processed/segmentation/val.csv
   test_csv: /content/drive/MyDrive/Lesion_aware_DR/code/lesion-aware-dr/data/processed/segmentation/test.csv
   outputs_dir: /content/drive/MyDrive/Lesion_aware_DR/code/lesion-aware-dr/outputs/segmentation
+  checkpoints_dir: /content/drive/MyDrive/Lesion_aware_DR/code/lesion-aware-dr/outputs/segmentation/checkpoints
 
 model:
   name: unet
+  use_pretrained: true
+  encoder_name: resnet34
+  encoder_weights: imagenet
   in_channels: 3
-  out_channels: 4
+  out_channels: 2
   base_channels: 32
 
 data:
@@ -19,8 +23,10 @@ data:
   batch_size: 4
   num_workers: 2
   pin_memory: true
-  threshold: 0.3
   train_val_split: 0.2
+  selected_channels:
+    - ex
+    - ma
 
 training:
   epochs: 50
@@ -29,11 +35,20 @@ training:
   optimizer: adamw
   scheduler: cosine
   min_lr: 1.0e-6
+  use_amp: true
 
 loss:
   bce_weight: 0.5
   dice_weight: 0.5
   smooth: 1.0
+
+eval:
+  threshold: 0.3
+
+checkpoint:
+  monitor: val_dice_mean
+  mode: max
+  save_best_only: true
 
 logging:
   use_wandb: false
@@ -42,4 +57,4 @@ logging:
   log_interval: 10
 
 seed: 42
-device: cuda
+device: auto

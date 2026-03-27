@@ -9,3 +9,5 @@ tqdm
 scikit-learn
 matplotlib
 Pillow
+segmentation-models-pytorch
+timm

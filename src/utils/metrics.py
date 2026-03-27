@@ -1,16 +1,14 @@
 from __future__ import annotations
 
-from typing import Dict
+from typing import Dict, List
 
 import torch
-
-
-CHANNEL_NAMES = ["ex", "he", "ma", "od"]
 
 
 def compute_batch_metrics(
     logits: torch.Tensor,
     targets: torch.Tensor,
+    channel_names: List[str],
     threshold: float = 0.5,
     smooth: float = 1.0,
 ) -> Dict[str, float]:
@@ -32,7 +30,7 @@ def compute_batch_metrics(
     iou_mean_per_channel = iou.mean(dim=0)
 
     results: Dict[str, float] = {}
-    for i, name in enumerate(CHANNEL_NAMES):
+    for i, name in enumerate(channel_names):
         results[f"dice_{name}"] = float(dice_mean_per_channel[i].item())
         results[f"iou_{name}"] = float(iou_mean_per_channel[i].item())
 
