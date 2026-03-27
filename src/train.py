@@ -17,7 +17,7 @@ from src.losses.segmentation import BCEDiceLoss
 from src.models.unet import build_model
 from src.utils.logger import get_logger
 from src.utils.metrics import compute_batch_metrics
-from src.utils.seeds import set_seed
+from src.utils.seed import set_seed
 
 
 def load_config(cfg_path: str) -> dict:
