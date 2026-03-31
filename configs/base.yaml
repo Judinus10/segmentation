@@ -1,5 +1,5 @@
 project_name: lesion_aware_dr_segmentation
-run_name: unet_resnet34_pretrained_two_channel
+run_name: unet_resnet34_pretrained_two_channel_v2
 
 paths:
   raw_root: /content/drive/MyDrive/segmentation/IDRiD/IDRiD_Unet/Segmentation
@@ -29,7 +29,7 @@ data:
     - he
 
 training:
-  epochs: 50
+  epochs: 100
   lr: 1.0e-4
   weight_decay: 1.0e-5
   optimizer: adamw
@@ -38,12 +38,12 @@ training:
   use_amp: true
 
 loss:
-  bce_weight: 0.5
-  dice_weight: 0.5
+  bce_weight: 0.2
+  dice_weight: 0.8
   smooth: 1.0
 
 eval:
-  threshold: 0.3
+  threshold: 0.15
 
 checkpoint:
   monitor: val_dice_mean
